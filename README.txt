@@ -1,0 +1,141 @@
+# DOAN_CROPDISEASE
+
+Project phát hiện bệnh cây trồng sử dụng CNN với TensorFlow, có GUI để train và dự đoán.
+
+---
+
+## 1️⃣ Yêu cầu
+
+- Python 3.10+  
+- TensorFlow 2.13+  
+- VS Code (khuyến nghị)  
+- GPU (tuỳ chọn, nếu muốn train nhanh)
+
+---
+
+## 2️⃣ Cấu trúc project
+
+DOAN_CropDisease/
+│
+├─ Dataset/ # Chứa ảnh cây trồng (train/test)
+├─ logs/ # Lưu log train
+├─ saved_model/ # Lưu model sau train
+├─ src/
+│ ├─ core/
+│ │ ├─ train_model.py # Hàm train model CNN
+│ │ ├─ predict.py # Hàm predict dùng chung
+│ │ └─ data_utils.py # Helper load/augment data
+│ ├─ gui/
+│ │ └─ train_gui.py # GUI Tkinter để train model
+│ ├─ utils/
+│ │ ├─ logger.py # Ghi log train
+│ │ └─ utils.py # Hàm tiện ích chung (load ảnh, convert nhãn…)
+│ └─ predict/
+│ └─ predict.py # Script test ảnh mới
+├─ .gitignore
+└─ README.md
+
+yaml
+Sao chép mã
+
+---
+
+## 3️⃣ Setup môi trường
+
+### 3.1 Tạo virtual environment
+Mở terminal tại gốc project:
+```bash
+python -m venv tf_env
+3.2 Kích hoạt environment
+Windows PowerShell:
+
+powershell
+Sao chép mã
+D:\DOAN_CropDisease\tf_env\Scripts\Activate.ps1
+Windows CMD:
+
+cmd
+Sao chép mã
+D:\DOAN_CropDisease\tf_env\Scripts\activate.bat
+Kiểm tra Python:
+
+powershell
+Sao chép mã
+python --version
+3.3 Cài đặt TensorFlow
+powershell
+Sao chép mã
+pip install --upgrade pip
+pip install tensorflow
+Nếu muốn sử dụng GPU, đảm bảo driver CUDA và cuDNN đúng version tương thích với TensorFlow.
+
+4️⃣ Chuẩn bị Dataset
+Tạo folder Dataset/ với cấu trúc:
+
+bash
+Sao chép mã
+Dataset/
+├─ train/
+│   ├─ class1/
+│   ├─ class2/
+│   └─ ...
+└─ test/
+    ├─ class1/
+    ├─ class2/
+    └─ ...
+Mỗi class chứa ảnh tương ứng của bệnh/cây.
+
+5️⃣ Train Model
+5.1 Dùng GUI
+Mở VS Code → terminal đã activate tf_env
+
+Chạy GUI:
+
+powershell
+Sao chép mã
+python src/gui/train_gui.py
+Nhấn "Bắt đầu Train" → sau khi train xong, accuracy và đường dẫn model sẽ hiển thị.
+
+5.2 Dùng script core
+python
+Sao chép mã
+from src.core.train_model import train_model
+acc, path = train_model(dataset_dir="Dataset", save_dir="saved_model", epochs=10)
+print(f"Train xong! Accuracy: {acc:.4f}, model lưu tại: {path}")
+6️⃣ Predict ảnh mới
+6.1 Dùng script
+powershell
+Sao chép mã
+python src/predict/predict.py
+Script sẽ load model trong saved_model/crop_model và dự đoán ảnh mới.
+
+6.2 Dùng core function
+python
+Sao chép mã
+from src.core.predict import predict_image_core
+idx, conf = predict_image_core("Dataset/test_leaf.jpg")
+print(f"Dự đoán class: {idx}, confidence: {conf:.4f}")
+7️⃣ Ghi log kết quả
+Kết quả train được ghi tự động vào logs/train_log.txt bằng logger.py
+
+python
+Sao chép mã
+from src.utils.logger import log_train_result
+log_train_result(accuracy=0.95)
+8️⃣ Lưu ý
+Không commit folder Dataset/, logs/, saved_model/, tf_env/ vào Git.
+
+Có thể tăng số epoch trong train_model.py hoặc GUI nếu muốn train lâu hơn.
+
+Nếu dataset lớn, nên sử dụng GPU để train nhanh.
+
+r
+Sao chép mã
+
+---
+
+Mình đã viết **README.md đầy đủ hướng dẫn setup từ đầu**, kèm chi tiết về **cấu trúc project, virtual env, train, predict, log**.  
+
+Nếu bạn muốn, mình có thể **viết luôn toàn bộ code `train_model.py` + `train_gui.py` + `logger.py` + `utils.py` + `predict.py` hoàn chỉnh**, đầy đủ để chỉ cần copy vào folder là chạy được.  
+
+Bạn có muốn mình làm luôn không?
