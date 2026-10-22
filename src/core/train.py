@@ -18,20 +18,22 @@ from models.resnet_model import get_resnet18
 # ==== Tham số từ GUI ====
 parser = argparse.ArgumentParser()
 parser.add_argument(
-    "--train_dir", type=str, default=r"D:\DOAN_CropDisease\Dataset\train"
+    "--train_dir", type=str, default=None
 )
 parser.add_argument("--val_dir", type=str, default=None)
 parser.add_argument("--epochs", type=int, default=15)
 parser.add_argument("--batch_size", type=int, default=16)
 args = parser.parse_args()
 
-DATASET_PATH = args.train_dir
-VAL_PATH = args.val_dir if args.val_dir else r"D:\DOAN_CropDisease\Dataset\val"
+# Lấy đường dẫn project hiện tại
+PROJECT_DIR = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+DATASET_PATH = args.train_dir if args.train_dir else os.path.join(PROJECT_DIR, "dataset", "train")
+VAL_PATH = args.val_dir if args.val_dir else os.path.join(PROJECT_DIR, "dataset", "val")
 EPOCHS = args.epochs
 BATCH_SIZE = args.batch_size
 LR = 0.001
 IMG_SIZE = 224
-LOGS_PATH = r"D:\DOAN_CropDisease\logs"
+LOGS_PATH = os.path.join(PROJECT_DIR, "logs")
 SAVED_MODEL_PATH = os.path.join(LOGS_PATH, "model_resnet.pth")
 
 os.makedirs(LOGS_PATH, exist_ok=True)

@@ -17,23 +17,36 @@ Project phát hiện bệnh cây trồng sử dụng CNN với TensorFlow, có G
 
 DOAN_CropDisease/
 │
-├─ Dataset/ # Chứa ảnh cây trồng (train/test)
-├─ logs/ # Lưu log train
-├─ saved_model/ # Lưu model sau train
+├─ dataset/ # Chứa ảnh cây trồng (train/val/TEST)
+│   ├─ train/
+│   │   ├─ Tomato_Healthy/
+│   │   ├─ Tomato_LateBlight/
+│   │   ├─ Tomato_LeafSpot/
+│   │   └─ Not_Tomato/  # Class mới: không phải cà chua
+│   ├─ val/
+│   └─ TEST/
+├─ logs/ # Lưu log train và model
 ├─ src/
 │ ├─ core/
-│ │ ├─ train_model.py # Hàm train model CNN
-│ │ ├─ predict.py # Hàm predict dùng chung
+│ │ ├─ train.py # Hàm train model CNN (PyTorch)
+│ │ ├─ preprocessing.py # Preprocessing và augmentation
 │ │ └─ data_utils.py # Helper load/augment data
+│ ├─ models/
+│ │ └─ resnet_model.py # Model ResNet18
 │ ├─ gui/
-│ │ └─ train_gui.py # GUI Tkinter để train model
+│ │ ├─ train_gui.py # GUI Tkinter để train model
+│ │ └─ predict_gui.py # GUI Tkinter để predict
 │ ├─ utils/
 │ │ ├─ logger.py # Ghi log train
-│ │ └─ utils.py # Hàm tiện ích chung (load ảnh, convert nhãn…)
-│ └─ predict/
-│ └─ predict.py # Script test ảnh mới
+│ │ └─ utils.py # Hàm tiện ích chung
+│ ├─ predict/
+│ │ └─ predict.py # Script test ảnh mới
+│ └─ rules/
+│     └─ disease_rules.py # Luật phát hiện bệnh
+├─ add_not_tomato_images.py # Script thêm ảnh class Not_Tomato
+├─ requirements_torch.txt # Dependencies PyTorch
 ├─ .gitignore
-└─ README.md
+└─ README.txt
 
 yaml
 Sao chép mã

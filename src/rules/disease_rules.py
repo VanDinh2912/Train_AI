@@ -23,7 +23,16 @@ def detect_rust_leaf(model_pred, confidence=0.7):
         return model_pred.lower() == 'rust'
     return False
 
-def detect_disease(model_pred, classes=['Blight','Rust','Mildew','Healthy']):
+def detect_not_tomato_leaf(model_pred, confidence=0.7):
+    if isinstance(model_pred, dict):
+        for k, v in model_pred.items():
+            if k.lower() == 'not_tomato' and v >= confidence:
+                return True
+    else:
+        return model_pred.lower() == 'not_tomato'
+    return False
+
+def detect_disease(model_pred, classes=['Blight','Rust','Mildew','Healthy','Not_Tomato']):
     """
     Kết hợp luật nhiều loại bệnh
     """

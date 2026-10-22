@@ -1,5 +1,7 @@
 # src/predict/predict.py
 import sys
+
+sys.stdout.reconfigure(encoding="utf-8")
 import os
 import torch
 from torchvision import transforms
@@ -12,12 +14,12 @@ from models.resnet_model import get_resnet18
 
 # ==== Cấu hình ====
 PROJECT_DIR = os.path.dirname(
-    os.path.dirname(os.path.abspath(__file__))
-)  # D:\DOAN_CropDisease
+    os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+)
 SRC_DIR = os.path.join(PROJECT_DIR, "src")
-TEST_DIR = r"D:\DOAN_CropDisease\Dataset\test"
+TEST_DIR = os.path.join(PROJECT_DIR, "dataset", "TEST")
 
-LOGS_DIR = r"D:\DOAN_CropDisease\logs"
+LOGS_DIR = os.path.join(PROJECT_DIR, "logs")
 MODEL_PATH = os.path.join(LOGS_DIR, "model_resnet.pth")
 CLASS_MAPPING_PATH = os.path.join(LOGS_DIR, "class_mapping.json")
 IMG_SIZE = 224

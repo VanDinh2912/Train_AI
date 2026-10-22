@@ -14,10 +14,8 @@ from models.resnet_model import get_resnet18
 
 # ==== Đường dẫn ====
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-# Thay vì nằm trong src/logs, logs thực tế ở ngoài src
-LOGS_DIR = os.path.join(
-    os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), "logs"
-)
+PROJECT_DIR = os.path.dirname(BASE_DIR)
+LOGS_DIR = os.path.join(PROJECT_DIR, "logs")
 
 
 MODEL_PATH = os.path.join(LOGS_DIR, "model_resnet.pth")
@@ -30,11 +28,11 @@ with open(CLASS_MAPPING_PATH, "r") as f:
     class_to_idx = json.load(f)
 idx_to_class = {v: k for k, v in class_to_idx.items()}
 # Ánh xạ tên class (từ dataset) sang tên bệnh tiếng Việt
-# Ánh xạ tên class (từ dataset) sang tên bệnh tiếng Việt
 class_name_vi = {
     "Tomato_Healthy": "Cà chua khỏe mạnh",
     "Tomato_LateBlight": "Bệnh cháy muộn cà chua",
     "Tomato_LeafSpot": "Bệnh đốm lá cà chua",
+    "Not_Tomato": "Không phải cây cà chua",
 }
 
 

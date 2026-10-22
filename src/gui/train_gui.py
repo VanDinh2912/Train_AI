@@ -26,11 +26,13 @@ class TrainGUI:
         # ============ Dataset chọn thư mục ============
         tk.Label(root, text="Train Folder:").pack()
         self.train_entry = tk.Entry(root, width=50)
+        self.train_entry.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), "dataset", "train"))
         self.train_entry.pack()
         tk.Button(root, text="Browse", command=self.browse_train).pack()
 
         tk.Label(root, text="Val Folder:").pack()
         self.val_entry = tk.Entry(root, width=50)
+        self.val_entry.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), "dataset", "val"))
         self.val_entry.pack()
         tk.Button(root, text="Browse", command=self.browse_val).pack()
 

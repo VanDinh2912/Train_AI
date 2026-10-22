@@ -1,6 +1,6 @@
 import os
 
-VAL_PATH = r"C:/ANH_PYTHON/val"  # folder gốc val
+VAL_PATH = r"C:/dataset/val"  # folder gốc val
 for class_folder in os.listdir(VAL_PATH):
     class_path = os.path.join(VAL_PATH, class_folder)
     if os.path.isdir(class_path):
